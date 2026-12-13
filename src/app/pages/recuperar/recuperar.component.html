@@ -1,0 +1,24 @@
+<div class="recuperar-container">
+    <div class="recuperar-box">
+      <h2 class="titulo">RECUPERAR CONTRASEÑA</h2>
+      <p class="subtitulo">
+        Escribe tu correo y te enviaremos un enlace para restablecerla.
+      </p>
+  
+      <form (ngSubmit)="enviar(f)" #f="ngForm" novalidate>
+        <input type="email" name="email" placeholder="Tu correo electrónico"
+               [(ngModel)]="email" #emailCtrl="ngModel" required email
+               [class.invalido]="f.submitted && emailCtrl.invalid">
+  
+        <small class="error" *ngIf="f.submitted && emailCtrl.invalid">
+          Introduce un correo electrónico válido.
+        </small>
+  
+        <button type="submit" class="btn-enviar" [disabled]="cargando">
+          {{ cargando ? 'ENVIANDO...' : 'ENVIAR ENLACE' }}
+        </button>
+      </form>
+  
+      <a routerLink="/login" class="enlace-volver">← Volver al login</a>
+    </div>
+  </div>

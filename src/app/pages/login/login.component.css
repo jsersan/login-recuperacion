@@ -1,0 +1,5 @@
+.link-olvido {
+    color: #8581fb;          /* aproximado: ajusta al color real de "¿No tienes cuenta?" */
+    text-decoration: none;
+  }
+  .link-olvido:hover { text-decoration: underline; }
